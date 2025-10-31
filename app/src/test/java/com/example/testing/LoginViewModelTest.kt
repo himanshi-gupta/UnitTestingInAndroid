@@ -16,7 +16,7 @@ import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoginViewModelTest {
-    private lateinit var userRepository : UserRepository
+    private lateinit var userRepository : FakeUserRepository
     private lateinit var loginViewModel : LoginViewModel
 
     private val standardTestDispatcher = StandardTestDispatcher()
@@ -25,7 +25,7 @@ class LoginViewModelTest {
     @Before
     fun setUp(){
         Dispatchers.setMain(standardTestDispatcher)
-        userRepository = mock(UserRepository::class.java)
+        userRepository = FakeUserRepository()
         loginViewModel = LoginViewModel(userRepository)
     }
 
@@ -37,7 +37,7 @@ class LoginViewModelTest {
 
     @Test
     fun `Repo returns true sets loginState to Success`() = runTest{
-        whenever(userRepository.login("username", "password")).thenReturn(true)
+        userRepository.shouldSucceed=true
         loginViewModel.login("username", "password")
         advanceUntilIdle()
         assert(loginViewModel.loginState == "Success")
@@ -46,7 +46,6 @@ class LoginViewModelTest {
 
     @Test
     fun `Repo returns false sets loginsate to Error`() = runTest{
-        whenever(userRepository.login("username","password")).thenReturn(false)
         loginViewModel.login("username","password")
         advanceUntilIdle()
         assert(loginViewModel.loginState == "Error")
@@ -54,11 +53,8 @@ class LoginViewModelTest {
 
     @Test
     fun `Repo login called once`() = runTest{
-        runBlocking(){
-            whenever(userRepository.login("username","password")).thenReturn(true)
-        }
         loginViewModel.login("username","password")
         advanceUntilIdle()
-        verify(userRepository, times(1)).login("username","password")
+        assert(userRepository.loginCallCount==1)
     }
 }
