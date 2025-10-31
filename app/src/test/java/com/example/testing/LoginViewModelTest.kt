@@ -1,18 +1,17 @@
 package com.example.testing
 
+import com.example.testing.example1.FakeUserRepository
+import com.example.testing.example1.LoginViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.mockito.Mockito.mock
-import org.mockito.kotlin.times
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoginViewModelTest {
@@ -56,5 +55,10 @@ class LoginViewModelTest {
         loginViewModel.login("username","password")
         advanceUntilIdle()
         assert(userRepository.loginCallCount==1)
+    }
+
+    @After
+    fun tearDown(){
+        Dispatchers.resetMain()
     }
 }

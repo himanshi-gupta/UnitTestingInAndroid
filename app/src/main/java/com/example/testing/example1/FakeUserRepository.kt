@@ -1,5 +1,4 @@
-package com.example.testing
-
+package com.example.testing.example1
 
 class FakeUserRepository : UserRepository {
     var shouldSucceed = false

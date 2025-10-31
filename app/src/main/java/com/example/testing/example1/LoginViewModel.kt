@@ -1,7 +1,8 @@
-package com.example.testing
+package com.example.testing.example1
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.testing.example1.UserRepository
 import kotlinx.coroutines.launch
 
 class LoginViewModel(private val repository: UserRepository): ViewModel() {
